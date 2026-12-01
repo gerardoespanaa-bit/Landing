@@ -124,7 +124,7 @@ const check=async(name,fn)=>{await fn();checks++;console.log('PASS '+name);};
   let pending=t.submit();assert.equal(state.load(t.storage),null);assert.equal(t.redirects.length,0);release({status:500});await pending;assert.equal(state.load(t.storage),null);assert.equal(t.redirects.length,0);
   pending=t.submit();assert.equal(state.load(t.storage),null);release({status:200,json:async()=>({inlineMessage:'ok'})});await pending;assert.deepEqual(state.load(t.storage).inputs,projection.inputs);assert.equal(t.redirects.length,1);assert.equal(posts,2);
  });
- await check('Advisory routes open CRM without WhatsApp events; only direct routes emit their own service',async()=>{
+ await check('Advisory routes open CRM without WhatsApp events; direct links preserve their destinations',async()=>{
   class Control{
    constructor(dataset={}){this.dataset=dataset;this.events={};this.attrs={};this.classList={add(){},remove(){},toggle(){return false;}};}
    addEventListener(n,f){this.events[n]=f;}removeAttribute(n){delete this.attrs[n];}setAttribute(n,v){this.attrs[n]=v;}querySelectorAll(){return [];}
@@ -134,10 +134,10 @@ const check=async(name,fn)=>{await fn();checks++;console.log('PASS '+name);};
   const social=new Control({measureLocation:'header',measureId:'wa_header_social'});social.href='https://wa.me/message/42SOTDUOUMFGK1';
   const advisory=new Control({lead:'advisory',measureId:'wa_hero_advisory',measureLocation:'hero'}),ids=new Map(),events=[],forms=[];
   const doc={getElementById:id=>{if(!ids.has(id))ids.set(id,new Control());return ids.get(id);},querySelectorAll:s=>s==='[data-wa-direct]'?direct:s==='[data-lead]'?[advisory]:s==='[data-wa-social]'?[social]:[]};
-  vm.runInNewContext(read('app.js'),{document:doc,window:{LandingMeasurement:{track:(...args)=>events.push(args)},LandingLeadForms:{open:v=>forms.push(v)}},performance:{now:()=>100},WeakMap});
+  vm.runInNewContext(read('app.js'),{location:{pathname:'/simulador/'},document:doc,window:{LandingMeasurement:{track:(...args)=>events.push(args)},LandingLeadForms:{open:v=>forms.push(v)}},performance:{now:()=>100},WeakMap});
   advisory.click();assert.equal(forms.length,1);assert.equal(forms[0].kind,'advisory');assert.equal(events.length,0);social.click();social.click();assert.equal(social.href,'https://wa.me/message/42SOTDUOUMFGK1');assert.equal(forms.length,1);
   for(const control of direct){assert(new URL(control.href).pathname.includes('524423777762'));control.click();control.click();}
-  assert.equal(events.length,5);assert.deepEqual(events.map(e=>e[1]),['general','general','seguros','bolsa','auto']);assert(events.every(e=>e[0]==='whatsapp_contact'));
+  assert.equal(events.length,0);
   const message=new URL(direct[1].href).searchParams.get('text');for(const option of ['Residencial','Vida','Gastos Médicos'])assert(message.includes(option));
  });
  console.log(JSON.stringify({result:'passed',checks,networkRequests:0}));

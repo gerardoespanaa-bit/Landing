@@ -7,7 +7,6 @@ let latest=null,latestPair=null,frameId=0,progress=1;
 const fullProjection=document.body.dataset.projectionFull==='true';
 const displayAmount=money;
 let shouldAlignResult=false;window.addEventListener('wheel',()=>{shouldAlignResult=false;},{passive:true});window.addEventListener('touchstart',()=>{shouldAlignResult=false;},{passive:true});
-const measure=(name,service,location,details)=>{try{window.LandingMeasurement?.track(name,service,location,details);}catch{}};
 function project(age,monthly,retire){
  const calculate=fullProjection?window.ProjectionScenarios.calculate:window.ProjectionScenarios.calculateFrom;
  latestPair={...calculate({age,monthly,retire}),simulatedAt:Date.now()};
@@ -101,13 +100,13 @@ function celebrateProjection(){
 function cancel(){cancelAnimationFrame(frameId);clearCelebration();button.disabled=false;button.textContent='Calcular mi proyección';$('calculatingMessage').hidden=true;}
 form.addEventListener('submit',e=>{e.preventDefault();if(!validateProjectionForm())return;cancel();$('calculationError').hidden=true;
  try{latest=project(Number($('ageNow').value),Number($('monthlyContribution').value),Number($('ageRetirement').value));}catch(error){panel.hidden=true;$('calculationError').textContent=error.message;$('calculationError').hidden=false;return;}
- animateProjection(true,true);
+ animateProjection(true);
 });
-function animateProjection(reportComplete=false,align=false){
+function animateProjection(align=false){
  window.ProjectionFlow?.invalidated();
  panel.hidden=false;shouldAlignResult=align;if(align)scrollToProjection();$('projectionMetrics').hidden=true;panel.setAttribute('aria-busy','true');panel.setAttribute('aria-live','off');document.querySelector('.simulator-chart').classList.add('is-visible');button.disabled=true;button.textContent='Proyectando…';$('calculatingMessage').hidden=false;$('retirementCaption').textContent='Evolución ilustrativa del saldo anual';$('chartSummary').textContent='';chart.setAttribute('aria-label','Proyección ilustrativa en curso');
  const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:4000;
- function frame(now){progress=duration?Math.min(1,(now-start)/duration):1;draw(progress);if(progress<1)frameId=requestAnimationFrame(frame);else{cancel();button.textContent='Volver a calcular';panel.setAttribute('aria-busy','false');panel.setAttribute('aria-live','polite');$('retirementCaption').textContent=retirementCaption(latest.retire);setChartSummary();$('metricYears').textContent=`${latest.years} ${latest.years===1?'año':'años'}`;$('metricContributions').textContent=money(latest.contributions);$('metricTax').textContent=money(latest.taxAnnual);$('projectionMetrics').hidden=false;window.ProjectionFlow?.calculated(latestPair);if(reportComplete)measure('simulator_complete','retiro','simulator');celebrateProjection();if(shouldAlignResult)scrollToProjection();shouldAlignResult=false;}}
+ function frame(now){progress=duration?Math.min(1,(now-start)/duration):1;draw(progress);if(progress<1)frameId=requestAnimationFrame(frame);else{cancel();button.textContent='Volver a calcular';panel.setAttribute('aria-busy','false');panel.setAttribute('aria-live','polite');$('retirementCaption').textContent=retirementCaption(latest.retire);setChartSummary();$('metricYears').textContent=`${latest.years} ${latest.years===1?'año':'años'}`;$('metricContributions').textContent=money(latest.contributions);$('metricTax').textContent=money(latest.taxAnnual);$('projectionMetrics').hidden=false;window.ProjectionFlow?.calculated(latestPair);celebrateProjection();if(shouldAlignResult)scrollToProjection();shouldAlignResult=false;}}
  frameId=requestAnimationFrame(frame);
 }
 form.addEventListener('input',()=>{cancel();latest=null;latestPair=null;panel.hidden=true;window.ProjectionFlow?.invalidated();if(fullProjection)refreshProjection();else syncRetirementTaxNote();});
@@ -157,9 +156,6 @@ document.querySelectorAll('[data-age-step]').forEach(step=>step.addEventListener
  input.dispatchEvent(new Event('input',{bubbles:true}));
 }));
 window.addEventListener('resize',()=>draw(progress));
-const projectionDetails=document.querySelector('.sim-disclaimer');
-let detailsWereOpen=projectionDetails.open;
-projectionDetails.addEventListener('toggle',()=>{if(projectionDetails.open===detailsWereOpen)return;detailsWereOpen=projectionDetails.open;measure('ui_click','retiro','simulator',{button_id:'projection_details',action_type:detailsWereOpen?'open':'close'});});
 function scrollToProjection(){if(!matchMedia('(max-width: 760px)').matches)return;requestAnimationFrame(()=>{const header=document.querySelector('.site-header'),offset=(header?.getBoundingClientRect().height||0)+10;window.scrollTo({top:Math.max(0,panel.getBoundingClientRect().top+window.scrollY-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
 function refreshProjection({animate=false}={}){
  syncRetirementTaxNote();
@@ -174,6 +170,4 @@ function refreshProjection({animate=false}={}){
 window.ProjectionCalculator=Object.freeze({current:()=>latestPair,refresh:refreshProjection});
 button.disabled=false;
 if(!fullProjection)syncRetirementTaxNote();
-const source=location.hash.slice(1);
-if(!fullProjection)measure('simulator_open','retiro',['header','hero','footer'].includes(source)?source:'simulator');
 })();

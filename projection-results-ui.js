@@ -15,6 +15,5 @@
  whatsapp.addEventListener('click',e=>{e.preventDefault();if(!current)return;const now=performance.now();if(now-lastClick<800)return;lastClick=now;
   status.hidden=false;status.textContent='Redirigiendo a WhatsApp…';whatsapp.textContent='Redirigiendo a WhatsApp…';
   setTimeout(()=>window.location.assign(url),200);
-  try{window.LandingMeasurement?.track('whatsapp_contact','retiro','simulator',{button_id:'wa_simulator_results'});}catch{}
  });
 })();
