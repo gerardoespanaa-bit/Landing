@@ -1,19 +1,9 @@
 'use strict';
 ((root)=>{
- const campaignKeys=['gclid','utm_source','utm_medium','utm_campaign','utm_term'];
  const advisoryFormIds=new Set(['wa_about_social','wa_header_advisory','wa_hero_advisory','wa_cta_advisory']);
  function consentText(){return 'Acepto aviso de privacidad';}
  function validSource(kind,id){return kind==='simulation'?['simulator_range','simulator_direct'].includes(id):kind==='contract'?id==='product_contract':kind==='advisory'&&advisoryFormIds.has(id);}
  function sourceLabel(kind,id){if(!validSource(kind,id))throw Error('Origen de solicitud no válido.');return (kind==='simulation'?'PPR | Simulación':kind==='contract'?'PPR | Solicitud de contratación':'PPR | Asesoría')+' | '+id;}
- function captureCampaign(href){
-  const result=Object.fromEntries(campaignKeys.map(key=>[key,'']));
-  try{const url=new URL(href);if(url.search.length>4096)return result;
-   for(const key of campaignKeys){const entries=[...url.searchParams].filter(([name])=>name.toLowerCase()===key);if(entries.length!==1||entries[0][0]!==key)continue;const value=entries[0][1];
-    const safe=key==='gclid'?/^[A-Za-z0-9_-]{20,512}$/.test(value)&&/[A-Za-z]/.test(value)&&/[0-9]/.test(value):value.length<=160&&/^[\p{L}\p{N} _.,+\[\]()-]+$/u.test(value)&&!/@|https?:|\b\d{10,}\b/i.test(value);
-    if(safe)result[key]=value;
-   }
-  }catch{}return Object.freeze(result);
- }
  function validateContact(name,phone,accepted){
   const cleanName=String(name||'').trim().replace(/\s+/g,' ');
   const enteredPhone=String(phone||'').trim();
@@ -26,7 +16,7 @@
   if(accepted!==true)throw Error('Acepta el aviso de privacidad para continuar.');
   return {name:cleanName,phone:cleanPhone};
  }
- function buildPayload({config,contact,projection,campaign,preferences,consentCopy=consentText(),kind='simulation',buttonId='simulator_range',pageName,cookie='',pageUri,now=Date.now()}){
+ function buildPayload({config,contact,projection,consentCopy=consentText(),kind='simulation',buttonId='simulator_range',pageName,pageUri,now=Date.now()}){
   const fields=config.fields,values={name:contact.name,phone:'+52'+contact.phone,source:sourceLabel(kind,buttonId)};
   if(!projection?.inputs)throw Error('Completa los datos para tu proyección.');
   const {age,retire,monthly}=projection.inputs;
@@ -34,14 +24,9 @@
   if(kind==='simulation'){
    Object.assign(values,{consent:'true',simulatedAt:new Date(projection.simulatedAt||now).toISOString()});
   }
-  values.gclid=preferences?.advertising===true?campaign.gclid||'':'';
-  values.utm=JSON.stringify(Object.fromEntries(campaignKeys.filter(key=>key!=='gclid').map(key=>[key,campaign[key]||''])));
   const url=new URL(pageUri);url.search='';url.hash='';
   const titles=new Set(['Simulador de retiro | Gerardo España','Mi proyección | Gerardo España','Gerardo España | Asesoría de PPR en México']);
   const context={pageUri:url.href,pageName:titles.has(pageName)?pageName:'Simulador de retiro | Gerardo España'};
-  // Only reuse an existing cookie with analytics consent. No HubSpot tracking installation.
-  const hutk=cookie.split(';').map(s=>s.trim()).find(s=>s.startsWith('hubspotutk='))?.slice(11);
-  if(preferences?.analytics===true&&/^[a-f0-9]{32}$/i.test(hutk||''))context.hutk=hutk;
   return {submittedAt:String(now),fields:Object.entries(values).map(([key,value])=>{if(!fields[key])throw Error('Falta configurar un campo del formulario.');return {objectTypeId:'0-1',name:fields[key],value:String(value)};}),context,legalConsentOptions:{consent:{consentToProcess:true,text:consentCopy,communications:[]}}};
  }
  function createSubmitter({config,fetcher}){
@@ -60,6 +45,6 @@
    }finally{pending=false;}
   };
  }
- const api=Object.freeze({captureCampaign,validateContact,buildPayload,createSubmitter,consentText,validSource});
+ const api=Object.freeze({validateContact,buildPayload,createSubmitter,consentText,validSource});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProjectionLead=api;
 })(typeof window==='undefined'?globalThis:window);

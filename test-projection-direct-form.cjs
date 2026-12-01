@@ -68,7 +68,7 @@ const query='?registro=1&gclid=QATestGclid1234567890&utm_medium=cpc&email=qa%40e
  assert.equal(payload.context.pageUri,'https://example.test/simulador/');
  assert.deepEqual(payload.legalConsentOptions.consent,{consentToProcess:true,text:'Acepto aviso de privacidad',communications:[]});
  assert.equal(fields.source,'PPR | Simulación | simulator_direct');
- assert.equal(fields.gclid,'');assert.equal(JSON.parse(fields.utm).utm_medium,'cpc');
+ assert.equal(fields.gclid,undefined);assert.equal(fields.utm,undefined);
  assert.deepEqual([fields.age,fields.retire,fields.monthly],['39','60','2500']);
  assert(!Object.keys(fields).some(key=>key.startsWith('result')));
 
@@ -76,7 +76,7 @@ const query='?registro=1&gclid=QATestGclid1234567890&utm_medium=cpc&email=qa%40e
  blocked.block(true);await blocked.submit();
  assert.equal(blocked.redirects.length,0);
  assert.match(blocked.el('directProjectionStatus').textContent,/Tu registro se guardó/);
- assert.equal(blocked.requests[0].fields.find(f=>f.name==='gclid').value,'QATestGclid1234567890');
+ assert(!blocked.requests[0].fields.some(f=>f.name==='gclid'));
  blocked.block(false);await blocked.submit();
  assert.equal(blocked.requests.length,1);assert.equal(blocked.redirects.length,1);
  console.log('PASS: direct link, validation, consent, HubSpot confirmation, retry, single submission and clean redirect');

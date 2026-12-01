@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const lead=window.ProjectionLead,config=window.PPR_HUBSPOT_FORM,state=window.ProjectionState;if(!lead||!config||!state)return;
- const campaign=lead.captureCampaign(location.href),saved=new Map();let context=null,sending=false,opener=null;
+ const saved=new Map();let context=null,sending=false,opener=null;
  const dialog=document.createElement('dialog');dialog.id='projectionLeadDialog';dialog.className='lead-dialog';dialog.setAttribute('aria-labelledby','projectionLeadTitle');dialog.setAttribute('aria-describedby','projectionLeadIntro');
  const base=new URL(document.body.dataset.projectionFull==='true'||location.pathname.endsWith('/simulador/')?'../':'./',document.baseURI);
  const privacy=new URL('aviso-de-privacidad.html#registro-simulacion',base),resultUrl=new URL('mi-proyeccion/',base);
@@ -34,10 +34,9 @@
  function key(c){return c.kind+'|'+c.buttonId;}
  function message(text){status.hidden=false;status.textContent=text;}
  function inputs(disabled){for(const el of form.querySelectorAll('input'))el.disabled=disabled||saved.has(key(context));button.disabled=disabled;$('closeProjectionLead').disabled=disabled;}
- function measure(action){if(!context?.measurement)return;try{window.LandingMeasurement?.track('ui_click','general',context.measurement.location,{button_id:context.buttonId,action_type:action});}catch{}}
  $('closeProjectionLead').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
- dialog.addEventListener('close',()=>{measure('close_contact');document.body.classList.remove('lead-dialog-open');if(opener?.isConnected)opener.focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{document.body.classList.remove('lead-dialog-open');if(opener?.isConnected)opener.focus({preventScroll:true});});
  window.LandingLeadForms=Object.freeze({open(options){
   if(dialog.open||sending)return false;
   if(!['simulation','advisory','contract'].includes(options.kind)||!lead.validSource(options.kind,options.buttonId))return false;
@@ -59,7 +58,7 @@
   }
   inputs(false);
   $('projectionLeadTitle').textContent=options.kind==='contract'?'Te contactaremos para contratar tu plan':options.kind==='simulation'?'Ver tu proyección completa':'Agenda una asesoría gratis';
-  dialog.showModal();document.body.classList.add('lead-dialog-open');measure('open_contact');
+  dialog.showModal();document.body.classList.add('lead-dialog-open');
   (accepted?button:$('projectionLeadName')).focus();return true;
  }});
  form.addEventListener('submit',async e=>{
@@ -75,7 +74,7 @@
      retire:$('advisoryProjectionRetirement').valueAsNumber,
      monthly:$('advisoryProjectionMonthly').valueAsNumber
     })};
-    const payload=lead.buildPayload({config,contact,projection,kind:active.kind,buttonId:active.buttonId,campaign,preferences:window.LandingConsent?.getPreferences(),consentCopy:priorConsent?window.FormPrivacy.text:undefined,cookie:document.cookie,pageUri:location.href,pageName:document.title});
+    const payload=lead.buildPayload({config,contact,projection,kind:active.kind,buttonId:active.buttonId,consentCopy:priorConsent?window.FormPrivacy.text:undefined,pageUri:location.href,pageName:document.title});
     const result=await active.submit(payload);if(!result.ok)throw Error('Espera a que termine el envío.');
     accepted={contact,inputs:projection.inputs};saved.set(key(active),accepted);
    }
