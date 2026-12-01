@@ -7,10 +7,32 @@
   const progress = form.querySelector('[role="progressbar"]');
   window.FormPrivacy.bind(fields['request-consent']);
   let stage = 0;
+  const animations = new Map();
+  function reveal(fieldset, visible) {
+    const running = animations.get(fieldset);
+    const startHeight = fieldset.getBoundingClientRect().height;
+    running?.cancel();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fieldset.hidden = !visible;
+      return;
+    }
+    if (fieldset.hidden && !visible) return;
+    fieldset.hidden = false;
+    const endHeight = visible ? fieldset.scrollHeight : 0;
+    const animation = fieldset.animate([
+      {height: startHeight + 'px', opacity: visible ? .3 : 1, overflow: 'hidden'},
+      {height: endHeight + 'px', opacity: visible ? 1 : 0, overflow: 'hidden'}
+    ], {duration: 180, easing: 'ease-out'});
+    animations.set(fieldset, animation);
+    animation.onfinish = () => {
+      fieldset.hidden = !visible;
+      animations.delete(fieldset);
+    };
+  }
   function expand(index, focus = false) {
     questions.forEach((question, i) => {
       const toggle = question.querySelector('button');
-      question.querySelector('fieldset').hidden = i !== index;
+      reveal(question.querySelector('fieldset'), i === index);
       toggle.setAttribute('aria-expanded', String(i === index));
       if (i === index && focus) toggle.focus();
     });
@@ -24,10 +46,10 @@
       phoneValid = true;
     } catch {}
     const completed = [fields.amount.value, fields.when.value, namesValid, ageValid, phoneValid].filter(Boolean).length;
-    // Reserve completion for an acknowledged submission.
+    // This bar describes answered questions. Submission remains unavailable.
     progress.setAttribute('aria-valuenow', String(completed));
     progress.setAttribute('aria-valuetext', completed + ' de 5 preguntas respondidas');
-    progress.firstElementChild.style.width = (100 * completed / 6) + '%';
+    progress.firstElementChild.style.width = (100 * completed / 5) + '%';
     questions.forEach(question => {
       const selection = question.querySelector('input:checked');
       question.querySelector('small').textContent = selection?.value || '';

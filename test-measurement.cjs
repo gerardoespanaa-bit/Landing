@@ -14,7 +14,7 @@ try{
  const errors=[],blocked=[];
  await page.route('**/*',r=>{if(r.request().url().startsWith(base+'/'))return r.continue();blocked.push(r.request().url());return r.abort();});
  page.on('pageerror',e=>errors.push(String(e))); 
- await page.goto(base+'/ppr-allianz/');assert(await page.getByText('Construye tu retiro con un PPR Allianz. Aporta desde $2,000 al mes.').count());await page.getByRole('link',{name:'Quiero comenzar a construir mi retiro'}).click();
+ await page.goto(base+'/');assert(await page.getByText('Construye tu retiro con un PPR Allianz. Aporta desde $2,000 al mes.').count());await page.getByRole('link',{name:'Quiero comenzar a construir mi retiro'}).click();await page.waitForLoadState('load');
  assert.equal(await page.locator('.advisory-step').count(),6);
  assert(await page.locator('.question-title').first().evaluate(el=>el.getBoundingClientRect().top<innerHeight));
  assert(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth));
