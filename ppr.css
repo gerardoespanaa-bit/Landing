@@ -45,3 +45,40 @@ input{accent-color:var(--blue)}
 @media(max-width:740px){main{padding:0 16px}.layout{display:block;padding:1.5rem 0}.card{margin-top:1rem}.portrait-slot{max-height:300px}.layout h1{font-size:2rem}.layout .intro{margin:.6rem 0}.landing{padding-top:2rem}header .brand img{height:34px}}
 @media(max-width:370px){.names{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Compact questionnaire and confirmation, scoped to their own pages. */
+.questionnaire-page,.confirmation-page{font-family:"DM Sans","Segoe UI",sans-serif}
+.questionnaire-page h1,.confirmation-page h1{font-family:Manrope,"Segoe UI",sans-serif}
+.questionnaire-header{height:54px;min-height:54px;justify-content:center;padding:8px 20px}
+.questionnaire-header .brand img{height:34px;max-width:180px}
+.questionnaire-page main{max-width:1200px}
+.questionnaire-page .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding:30px 0 18px}
+.questionnaire-page .layout h1{font-size:clamp(30px,3.05vw,43px);line-height:1.13;letter-spacing:-.035em;max-width:510px}
+.questionnaire-page .intro{font-size:18px;line-height:1.55;margin:16px 0 0;max-width:490px}
+.questionnaire-page .card{padding:22px 26px}
+.questionnaire-page .card aside{font-size:13px;line-height:1.4;margin-bottom:14px}
+.questionnaire-page .card h2{font-size:25px;margin:0 0 16px}
+.questionnaire-page .progress{margin:6px 0 20px}
+.questionnaire-page .option{min-height:44px;font-weight:500;padding:9px 12px;margin:6px 0;line-height:1.3}
+.questionnaire-page .question-title{font-size:16px;line-height:1.4;padding:13px 0}
+.questionnaire-page .question-title small{font-size:14px;margin-top:5px;font-weight:500}
+.questionnaire-page .question-title small:empty{display:none}
+.questionnaire-page fieldset{animation:none}
+.questionnaire-page .primary{padding:12px 23px;min-height:46px;font-size:16px}
+.questionnaire-page section:last-child .primary{width:100%;margin-right:0}
+.confirmation-page .layout{align-items:center;gap:60px;padding:36px 0}
+.confirmation-page h1{font-size:clamp(30px,3vw,43px);line-height:1.14}
+.confirmation-page .portrait-slot{width:100%;max-width:440px;max-height:550px;justify-self:center}
+.confirmation-page p,.confirmation-page li{font-size:18px;line-height:1.6}
+@media(max-width:740px){
+ .questionnaire-page .layout{display:block;padding:18px 0 10px}
+ .questionnaire-page .layout h1{font-size:clamp(25px,6.3vw,34px);line-height:1.14;margin:0 0 10px}
+ .questionnaire-page .intro{font-size:16px;line-height:1.45;margin:0}
+ .questionnaire-page .card{padding:17px 18px;margin-top:18px}
+ .questionnaire-page .card h2{font-size:23px;margin-bottom:12px}
+ .questionnaire-page .progress{margin-bottom:15px}
+ .questionnaire-page .card aside{font-size:12px;margin-bottom:12px}
+ .questionnaire-page .advisory-guide{padding-top:30px}
+ .confirmation-page .layout{padding:24px 0}
+ .confirmation-page .portrait-slot{max-height:none;width:min(100%,320px);aspect-ratio:4/3;margin:0 auto 24px}
+}
