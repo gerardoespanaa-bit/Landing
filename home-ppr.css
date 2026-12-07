@@ -3,7 +3,8 @@
 .ppr-hero{padding:22px 24px 26px;background:linear-gradient(180deg,#f4f8fc,#fff);text-align:center}
 .ppr-hero-inner{max-width:1080px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
 .ppr-hero h1{font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.035em;max-width:1000px;margin:0;color:#153f68;text-wrap:balance}
-.ppr-hero .intro{font-size:17px;line-height:1.5;max-width:920px;margin:0;color:#52687c}
+.ppr-hero h1 span{display:block}
+.ppr-hero .intro{font-size:17px;line-height:1.5;max-width:920px;margin:0;color:#52687c;text-wrap:balance}
 .ppr-hero .video-slot{width:min(100%,480px);aspect-ratio:16/9;flex-shrink:0;border-radius:18px;background:linear-gradient(135deg,#153f68,#426b8b);border:1px solid #305679;margin:0}
 .ppr-hero .offer{font-size:16px;line-height:1.5;max-width:850px;margin:0;color:#405a70}
 .ppr-hero .ppr-main-cta{font-size:16px;line-height:1.35;padding:15px 26px;margin:0;min-height:50px}
@@ -15,7 +16,7 @@
  .ppr-first-screen .ppr-hero{flex:1;min-height:0;display:flex;padding:clamp(16px,2.5vh,42px) 24px}
  .ppr-first-screen .ppr-hero-inner{width:100%;max-width:1500px;flex:1;min-height:0;margin:0 auto;align-self:stretch;display:grid;grid-template-rows:auto auto minmax(100px,1fr) auto auto;justify-items:center;gap:clamp(10px,1.5vh,28px)}
  .ppr-first-screen h1{font-size:clamp(34px,min(3.2vw,5.3vh),68px);max-width:1280px}
- .ppr-first-screen .intro{font-size:clamp(17px,1.35vw,24px);max-width:1160px}
+ .ppr-first-screen .intro{font-size:clamp(17px,1.35vw,24px);max-width:960px}
  .ppr-first-screen .offer{font-size:clamp(16px,1.25vw,23px);max-width:1160px}
  .ppr-first-screen .video-slot{width:auto;height:100%;min-height:0;max-height:800px;max-width:100%;align-self:center}
  .ppr-first-screen .ppr-main-cta{font-size:clamp(16px,1.2vw,23px);padding:15px 28px}
