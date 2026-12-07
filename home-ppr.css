@@ -7,6 +7,8 @@
 .ppr-hero .video-slot{width:min(100%,480px);aspect-ratio:16/9;flex-shrink:0;border-radius:18px;background:linear-gradient(135deg,#153f68,#426b8b);border:1px solid #305679;margin:0}
 .ppr-hero .offer{font-size:16px;line-height:1.5;max-width:850px;margin:0;color:#405a70}
 .ppr-hero .ppr-main-cta{font-size:16px;line-height:1.35;padding:15px 26px;margin:0;min-height:50px}
+.ppr-action{width:100%;display:flex;flex-direction:column;align-items:center}
+.ppr-hero .ppr-cta-note{font-size:13px;line-height:1.4;color:#52687c;margin:6px 0 0}
 /* The strip closes the first screen; extra height expands the composition above it. */
 @media(min-width:1000px){
  .ppr-first-screen{height:calc(100svh - 64px);min-height:570px;display:flex;flex-direction:column}
