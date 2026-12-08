@@ -3,11 +3,9 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="/product-guide.css">
-<script src="/form-privacy.js" defer>
-</script>
 <script src="/hubspot-submission.js?v=12" defer>
 </script>
-<script src="/questionnaire.js?v=2" defer>
+<script src="/questionnaire.js?v=3" defer>
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -90,11 +88,9 @@
 <label>Número de WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="32" aria-describedby="phone-help" required>
 </label>
 <p id="phone-help">Lo usaremos para contactarte y coordinar tu asesoría. Escribe los 10 dígitos de tu número de México.</p>
-<label class="option">
-<input id="request-consent" type="checkbox" required>Acepto aviso de privacidad</label>
 <button type="button" class="back">Volver</button>
-<button type="button" class="primary" disabled>Solicitar mi asesoría gratuita</button>
-<p>Al enviar, autorizas el uso de tus datos para gestionar tu asesoría y contactarte por WhatsApp. <a href="/aviso-de-privacidad.html">Aviso de privacidad</a>.</p>
+<button type="button" class="primary" aria-describedby="request-authorization" disabled>Solicitar mi asesoría gratuita</button>
+<p id="request-authorization">Al enviar, autorizas el uso de tus datos para gestionar tu asesoría y contactarte por WhatsApp. <a href="/aviso-de-privacidad.html">Aviso de privacidad</a>.</p>
 </section>
 </form>
 </div>

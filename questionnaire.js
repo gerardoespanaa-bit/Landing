@@ -5,7 +5,6 @@
   const questions = [...form.querySelectorAll('.question')];
   const fields = form.elements;
   const progress = form.querySelector('[role="progressbar"]');
-  window.FormPrivacy.bind(fields['request-consent']);
   let stage = 0;
   const animations = new Map();
   function reveal(fieldset, visible) {
