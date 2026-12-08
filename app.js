@@ -41,5 +41,5 @@ $('closeCredential').addEventListener('click',()=>credentialDialog.close());cred
 
 // Keep the existing advisory form available during the transition.
 if(location.pathname==='/' && new URLSearchParams(location.search).get('asesoria')==='1'){
- window.addEventListener('DOMContentLoaded',()=>window.LandingLeadForms?.open({kind:'advisory',buttonId:'wa_header_advisory'}));
+ window.location.replace('/solicitar-asesoria/');
 }

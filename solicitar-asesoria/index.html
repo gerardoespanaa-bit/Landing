@@ -2,10 +2,13 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
+<script src="/hubspot-form-config.js?v=1" defer></script>
+<script src="/request-receipt.js?v=1" defer></script>
 <link rel="stylesheet" href="/product-guide.css">
 <script src="/hubspot-submission.js?v=12" defer>
 </script>
-<script src="/questionnaire.js?v=3" defer>
+<script src="/questionnaire-submission.js?v=1" defer></script>
+<script src="/questionnaire.js?v=4" defer>
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -23,7 +26,6 @@
 <p class="intro">Ten una asesoría personal en la que puedes aclarar tus dudas y ver si el PPR Allianz es adecuado para ti de la mano de un asesor financiero.</p>
 </div>
 <div class="card" id="cuestionario">
-<aside>Cuestionario en preparación. Para enviar una solicitud ahora, <a href="/?asesoria=1">usa el formulario vigente</a>.</aside>
 <form id="request" novalidate data-hs-do-not-collect="true">
 <div class="step" aria-live="polite">
 </div>
@@ -89,8 +91,10 @@
 </label>
 <p id="phone-help">Lo usaremos para contactarte y coordinar tu asesoría. Escribe los 10 dígitos de tu número de México.</p>
 <button type="button" class="back">Volver</button>
-<button type="button" class="primary" aria-describedby="request-authorization" disabled>Solicitar mi asesoría gratuita</button>
+<button type="submit" id="request-submit" class="primary" aria-describedby="request-authorization" disabled>Solicitar mi asesoría gratuita</button>
 <p id="request-authorization">Al enviar, autorizas el uso de tus datos para gestionar tu asesoría y contactarte por WhatsApp. <a href="/aviso-de-privacidad.html">Aviso de privacidad</a>.</p>
+<p id="request-status" role="status" aria-live="polite" hidden></p>
+<noscript><p>Activa JavaScript para enviar tu solicitud.</p></noscript>
 </section>
 </form>
 </div>
